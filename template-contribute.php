@@ -34,7 +34,7 @@ include( 'templates/header-nav.php' );
                 </div>
                 <div class="panel panel-tougao">
                     <h1 class="h2"><?php _e('添加网站','i_theme') ?></h1>
-                    <form id="tougao" class="io-tougao mb-4" method="post" action="<?php echo $_SERVER["REQUEST_URI"]?>">
+                    <form id="tougao" class="io-tougao mb-4" method="post" action="<?php echo esc_url( $_SERVER['REQUEST_URI'] )?>">
                         <div style="text-align: left; padding-top: 10px;">
                             <label for="tougao_sites_ico"><?php _e('网站图标:','i_theme') ?></label>
                             <input type="hidden" value="" id="tougao_sites_ico" name="tougao_sites_ico" />
@@ -129,7 +129,7 @@ include( 'templates/header-nav.php' );
     	    url: theme.ajaxurl,
             type:     'POST',
             dataType: 'json',
-            data:     $(this).serialize() + "&action=contribute_post", 
+            data:     $(this).serialize() + "&action=contribute_post&nonce=" + theme.contribute_nonce,
         }).done(function (result) {
             if(result.status == 1){
                 verification = Math.floor(Math.random()*(9999-1000+1)+1000);

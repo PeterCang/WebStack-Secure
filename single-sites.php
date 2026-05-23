@@ -46,8 +46,8 @@ include( 'templates/header-nav.php' );
                                 $sitetitle = get_the_title();
                                 ?>
                                 <div class="siteico">
-                                    <div class="blur blur-layer" style="background: transparent url(<?php echo $imgurl ?>) no-repeat center center;-webkit-background-size: cover;-moz-background-size: cover;-o-background-size: cover;background-size: cover;animation: rotate 30s linear infinite;"></div>
-                                    <img class="img-cover" src="<?php echo $imgurl ?>" alt="<?php echo $sitetitle ?>" title="<?php echo $sitetitle ?>">
+                                    <div class="blur blur-layer" style="background: transparent url(<?php echo esc_url( $imgurl ) ?>) no-repeat center center;-webkit-background-size: cover;-moz-background-size: cover;-o-background-size: cover;background-size: cover;animation: rotate 30s linear infinite;"></div>
+                                    <img class="img-cover" src="<?php echo esc_url( $imgurl ) ?>" alt="<?php echo esc_attr( $sitetitle ) ?>" title="<?php echo esc_attr( $sitetitle ) ?>">
                                 </div>
                             </div>
                             <div class="col-12 col-sm-8 col-lg-5 mt-4 mt-md-0">
@@ -58,14 +58,14 @@ include( 'templates/header-nav.php' );
                                         foreach( $terms as $term ){
                                             $name = $term->name;
                                             $link = esc_url( get_term_link( $term, 'res_category' ) );
-                                            echo " <a class='btn-cat' href='$link'>".$name."</a>";
+                                            echo " <a class='btn-cat' href='" . $link . "'>" . esc_html( $name ) . "</a>";
                                         }
                                     }  
                                     ?>
-                                    <div class="site-name h3"><?php echo $sitetitle ?></div>
+                                    <div class="site-name h3"><?php echo esc_html( $sitetitle ) ?></div>
                                     <div class="mt-2">
-                                
-                                            <p><?php echo get_post_meta(get_the_ID(), '_sites_sescribe', true) ?></p>
+
+                                            <p><?php echo esc_html( get_post_meta(get_the_ID(), '_sites_sescribe', true) ) ?></p>
                                         <?php 
                                         $m_post_link_url = $m_link_url ?: get_permalink($post->ID);
                                         $qrurl="//api.qrserver.com/v1/create-qr-code/?size=150x150&margin=10&data=". $m_post_link_url;
@@ -77,9 +77,9 @@ include( 'templates/header-nav.php' );
                                         ?>
                                         <div class="site-go mt-3">
                                         <?php if($m_link_url!=""): ?>
-                                        <a style="margin-right: 10px;" href="<?php echo io_get_option('is_go')? home_url().'/go/?url='.base64_encode($m_link_url) : $m_link_url ?>" title="<?php echo $sitetitle ?>" target="_blank" class="btn btn-arrow"><span><?php _e('链接直达','i_theme') ?><i class="fa fa-angle-right"></i></span></a>
+                                        <a style="margin-right: 10px;" href="<?php echo esc_url( io_get_option('is_go')? home_url().'/go/?url='.base64_encode($m_link_url) : $m_link_url ) ?>" title="<?php echo esc_attr( $sitetitle ) ?>" target="_blank" class="btn btn-arrow"><span><?php _e('链接直达','i_theme') ?><i class="fa fa-angle-right"></i></span></a>
                                         <?php endif; ?>
-                                        <a href="javascript:" class="btn btn-arrow"  data-toggle="tooltip" data-placement="bottom" title="" data-html="true" data-original-title="<img src='<?php echo $qrurl ?>' width='150'>"><span><?php echo $qrname ?><i class="fa fa-qrcode"></i></span></a>
+                                        <a href="javascript:" class="btn btn-arrow"  data-toggle="tooltip" data-placement="bottom" title="" data-html="true" data-original-title="<img src='<?php echo esc_url( $qrurl ) ?>' width='150'>"><span><?php echo esc_html( $qrname ) ?><i class="fa fa-qrcode"></i></span></a>
                                         </div>
                                     </div>
 
@@ -95,9 +95,9 @@ include( 'templates/header-nav.php' );
                             <?php  
                             $contentinfo = get_the_content();
                             if( $contentinfo ){
-                                the_content();   
+                                the_content();
                             }else{
-                                echo get_post_meta(get_the_ID(), '_sites_sescribe', true);
+                                echo esc_html( get_post_meta(get_the_ID(), '_sites_sescribe', true) );
                             }
                             ?>
 

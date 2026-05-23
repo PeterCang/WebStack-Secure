@@ -49,6 +49,7 @@ function theme_load_scripts() {
 		'version'          => $theme_version,
 		'img_upload_nonce' => wp_create_nonce( 'img_upload_nonce' ),
 		'img_remove_nonce' => wp_create_nonce( 'img_remove_nonce' ),
+		'contribute_nonce' => wp_create_nonce( 'contribute_nonce' ),
 	));
 }
 add_action('wp_enqueue_scripts', 'theme_load_scripts');

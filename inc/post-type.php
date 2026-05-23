@@ -132,12 +132,13 @@ function post_type_bulletin() {
 //add_action('created_favorites','save_term_order',10,1);
 add_action('edit_favorites','save_term_order',10,1);
 function save_term_order( $term_id ) {
-	//if (isset($_POST['_term_order'])) {
-   		//update_term_meta( $term_id, '_term_order', $_POST[ '_term_order' ] );
-	//}
-	$ca_menu_id = esc_attr($_POST['ca_ordinal']);
-	if ($ca_menu_id)
-		update_term_meta( $term_id, '_term_order', $ca_menu_id);
+	// 验证 WordPress 分类编辑表单自带的 nonce，防止 CSRF
+	if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( $_POST['_wpnonce'], 'update-tag_' . $term_id ) ) {
+		return;
+	}
+	$ca_menu_id = intval( isset( $_POST['ca_ordinal'] ) ? $_POST['ca_ordinal'] : 0 );
+	if ( $ca_menu_id )
+		update_term_meta( $term_id, '_term_order', $ca_menu_id );
 }
 
 

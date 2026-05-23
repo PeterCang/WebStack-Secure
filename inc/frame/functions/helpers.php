@@ -68,7 +68,7 @@ if ( ! function_exists( 'cs_add_element' ) ) {
  */
 if ( ! function_exists( 'cs_encode_string' ) ) {
   function cs_encode_string( $string ) {
-    return serialize( $string );
+    return json_encode( $string );
   }
 }
 
@@ -82,7 +82,8 @@ if ( ! function_exists( 'cs_encode_string' ) ) {
  */
 if ( ! function_exists( 'cs_decode_string' ) ) {
   function cs_decode_string( $string ) {
-    return unserialize( $string );
+    // json_decode is safe against PHP object injection unlike unserialize()
+    return json_decode( $string, true );
   }
 }
 

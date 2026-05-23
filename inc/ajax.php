@@ -91,13 +91,16 @@ function io_img_remove(){
 }
 
 //提交文章
-add_action('wp_ajax_nopriv_contribute_post', 'io_contribute');  
+add_action('wp_ajax_nopriv_contribute_post', 'io_contribute');
 add_action('wp_ajax_contribute_post', 'io_contribute');
-function io_contribute(){  
-	$delay = 40; 
+function io_contribute(){
+	// 验证 nonce，防止 CSRF 和垃圾投稿
+	check_ajax_referer( 'contribute_nonce', 'nonce' );
+
+	$delay = 40;
 	if( isset($_COOKIE["tougao"]) && ( time() - $_COOKIE["tougao"] ) < $delay ){
 		error('{"status":2,"msg":"'.sprintf(__('您投稿也太勤快了吧，%s秒后再试！','i_theme'), ($delay - ( time() - $_COOKIE["tougao"] )) ).'"}');
-	} 
+	}
 	
 	//表单变量初始化
 	$sites_link = isset( $_POST['tougao_sites_link'] ) ? trim(htmlspecialchars($_POST['tougao_sites_link'], ENT_QUOTES)) : '';
